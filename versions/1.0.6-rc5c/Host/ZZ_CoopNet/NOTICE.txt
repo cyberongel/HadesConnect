@@ -1,0 +1,2 @@
+Private HadesConnect adaptation of Hades LAN Co-op 0.3.3-beta by Dbogik (Nexus Hades #248).
+Original native replay libraries. Lua combat sections integrated with HC transport and room lifecycle.

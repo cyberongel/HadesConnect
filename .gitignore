@@ -1,0 +1,70 @@
+# Local diagnostics, connections and credentials
+logs/
+*.log
+*.log.*
+*.dmp
+*.env
+.env*
+*.env.*
+frpc*
+frps*
+sakurafrp*
+*.pem
+*.key
+*.pfx
+*.p12
+*secret*
+*token*
+*credentials*
+config.txt
+config-*.txt
+*.local.*
+/docs/
+/tools/package_beta*.py
+# Build, archives, caches
+build/
+obj/
+bin/
+out/
+dist/
+__pycache__/
+node_modules/
+*.py[cod]
+*.dll
+*.exe
+*.pdb
+*.o
+*.obj
+*.lib
+*.a
+*.so
+*.zip
+*.rar
+*.7z
+*.bak
+*.tmp
+backup/
+backups/
+# Game and player data
+Content/
+Hades/
+Saved Games/
+*.sav
+*.sav.*
+*.pkg
+*.bik
+*.wem
+*.bank
+*.sjson
+!meta.sjson
+# Editors
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+# Local installation paths and diagnostics
+/tools/install-to-game.ps1
+/tools/collect-logs/

@@ -1,0 +1,6 @@
+{
+ Name = "CoopNet shared Lua API"
+ Library = "HadesLuaBridge.dll"
+ Priority = 20000
+ Version = "2026-10-23.1"
+}

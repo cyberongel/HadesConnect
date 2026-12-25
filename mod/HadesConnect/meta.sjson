@@ -1,0 +1,7 @@
+{
+	Name = "HadesConnect"
+	Library = "HadesConnect.dll"
+	Priority = 0
+	Version = "1.0.5-beta.1"
+	Author = "HadesConnect"
+}

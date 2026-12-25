@@ -1,0 +1,15 @@
+Third-party components (all MIT licensed, license texts in this folder):
+
+HadesModLoader - TheNormalnij (Uladzislau Niakalayevich)
+  x64\HadesModCore.dll, x64\Xinput9_1_0.dll
+  https://github.com/TheNormalnij/HadesModLoader
+
+HadesMainMenuAPI - TheNormalnij (Uladzislau Niakalayevich)
+  Content\Mods\TN_MainMenuApi (localization and init.lua adapted)
+  https://github.com/TheNormalnij/HadesMainMenuAPI
+
+HadesCoopMod - TheNormalnij (Uladzislau Niakalayevich)
+  https://github.com/TheNormalnij/HadesCoopMod
+
+Lua 5.2 - Lua.org, PUC-Rio
+  Content\Mods\ZN_LuaApiBridge\LICENSE-Lua.txt

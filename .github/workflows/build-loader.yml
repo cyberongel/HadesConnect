@@ -1,0 +1,68 @@
+name: Build HadesModLoader (MSVC x64)
+
+# Phase 0 gate: compiles TheNormalnij/HadesModLoader with MSVC (Detours needs MSVC,
+# a mingw build of Detours is not supported upstream) and uploads the loader binaries.
+# Push this repo to GitHub, then run this workflow from the Actions tab (workflow_dispatch).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-loader.yml"
+
+jobs:
+  loader:
+    name: HadesModLoader (Release x64, MSVC)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout HadesModLoader (upstream)
+        uses: actions/checkout@v4
+        with:
+          repository: TheNormalnij/HadesModLoader
+          ref: master
+          path: HadesModLoader
+          submodules: false
+
+      # .gitmodules points libs/json at git@github.com:... (SSH). Rewrite to HTTPS before syncing.
+      - name: Fetch submodules over HTTPS
+        working-directory: HadesModLoader
+        shell: bash
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          git submodule sync --recursive
+          git submodule update --init --recursive
+          git submodule status --recursive
+
+      - name: Configure (MSVC, x64)
+        working-directory: HadesModLoader
+        shell: bash
+        run: |
+          cmake -A x64 . -B build_msvc -DCMAKE_POLICY_VERSION_MINIMUM=3.20 -DMODLOADER_DEDICATED_LAUNCHER=ON -DMODLOADER_DLL_HOOK_LAUNCHER=ON
+
+      - name: Build and install
+        working-directory: HadesModLoader
+        shell: bash
+        run: cmake --build build_msvc --target install --config Release
+
+      - name: List artifacts
+        working-directory: HadesModLoader
+        shell: bash
+        run: ls -la bin
+
+      - name: Upload loader artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HadesModLoader-Release-x64
+          if-no-files-found: error
+          path: |
+            HadesModLoader/bin/HadesModCore.dll
+            HadesModLoader/bin/Xinput9_1_0.dll
+            HadesModLoader/bin/HadesModdedLauncher.exe
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HadesModLoader-build-logs
+          if-no-files-found: ignore
+          path: HadesModLoader/build_msvc/CMakeFiles/CMakeOutput.log

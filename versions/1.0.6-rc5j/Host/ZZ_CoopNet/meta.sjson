@@ -1,0 +1,7 @@
+{
+	Name = "Coop net"
+	Library = "HadesCoopNet.dll"
+	Priority = 500
+	Version = "0.3.3-beta"
+	Author = "coopnet"
+}
